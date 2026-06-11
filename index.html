@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SonekoLestari – PEFC</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#fff8e7;--cream2:#fff0c8;
+  --sky:#8ED3F3;--sky2:#60bde8;--sky3:#d6f0fb;--sky4:#3a9ec7;
+  --wd:#4a2c0a;--wd2:#6b3f12;--wd3:#8f5a28;--wd4:#c49060;--wd5:#f0dfc0;
+  --gr:#1e4d0a;--gr2:#3a7219;--gr3:#5a9e30;--gr4:#a8d070;
+  --tx:#2a1a06;--tx2:#5c3d18;--tx3:#9a7850;
+  --bd:rgba(74,44,10,.12);
+  --r:14px;
+  --sp:cubic-bezier(.34,1.56,.64,1);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--cream);color:var(--tx);min-height:100vh;overflow-x:hidden}
+
+/* ─ HEADER ─ */
+header{background:var(--sky);position:sticky;top:0;z-index:90;box-shadow:0 2px 12px rgba(142,211,243,.4)}
+.hdr{max-width:1200px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;gap:.6rem;height:56px}
+.hdr-logo{width:34px;height:34px;flex-shrink:0}
+.hdr-text{flex:1;min-width:0}
+.hdr-text h1{font-size:13px;font-weight:700;color:var(--wd);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-text p{font-size:10px;color:var(--wd2);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-badge{background:var(--wd);color:var(--cream);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;display:flex;align-items:center;gap:4px;flex-shrink:0}
+
+/* ─ NAV TAB BAR (mobile-friendly scrollable) ─ */
+.nav-bar{background:rgba(255,248,231,.95);border-bottom:1px solid var(--bd);position:sticky;top:56px;z-index:80;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav-bar::-webkit-scrollbar{display:none}
+.nav-inner{display:flex;min-width:max-content;padding:0 1rem}
+.nb{background:none;border:none;padding:10px 14px;font-size:13px;font-weight:600;color:var(--tx2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.nb:hover{color:var(--wd)}
+.nb.on{color:var(--wd);border-bottom-color:var(--sky2)}
+
+/* ─ LAYOUT ─ */
+.wrap{max-width:1200px;margin:0 auto;padding:1rem}
+
+/* ─ PAGE ─ */
+.pg{display:none}.pg.on{display:block}
+
+/* ─ EYE / SECTION LABEL ─ */
+.eye{font-size:11px;font-weight:700;color:var(--sky4);letter-spacing:.9px;text-transform:uppercase;margin-bottom:.6rem;display:flex;align-items:center;gap:5px}
+
+/* ─ HERO ─ */
+.hero{background:linear-gradient(135deg,var(--cream2) 0%,var(--sky3) 100%);border:1px solid var(--sky);border-radius:var(--r);padding:1rem;margin-bottom:1.25rem;display:flex;gap:1rem;align-items:flex-start}
+.hero-body{flex:1;min-width:0}
+.hero-body h2{font-size:16px;font-weight:800;color:var(--wd);line-height:1.3;margin-bottom:.4rem}
+.hero-body h2 em{font-style:italic;color:var(--gr2)}
+.hero-body p{font-size:12px;color:var(--tx2);line-height:1.65}
+.hero-kpi{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.hk{background:rgba(255,255,255,.75);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;text-align:center;min-width:64px}
+.hk .n{font-size:16px;font-weight:800;color:var(--wd)}
+.hk .l{font-size:9px;color:var(--tx3);margin-top:1px}
+.hero-tree{width:90px;flex-shrink:0;align-self:center}
+
+/* ─ GRID ─ */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;margin-bottom:1.25rem}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+.grid-2col{grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.grid-2col{grid-template-columns:repeat(3,1fr)}}
+
+/* ─ CARD ─ */
+.card{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:1rem;cursor:pointer;transition:transform .22s var(--sp),box-shadow .2s,border-color .2s;position:relative}
+.card:hover{transform:scale(1.046);box-shadow:0 8px 26px rgba(142,211,243,.38);border-color:var(--sky);z-index:2}
+.card:active{transform:scale(1.02)}
+.ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:9px}
+.ico-sky{background:var(--sky3);color:var(--sky4)}
+.ico-wood{background:#f4e4cc;color:var(--wd2)}
+.ico-leaf{background:#e8f4d4;color:var(--gr2)}
+.ico-warn{background:#fff4d0;color:#a07200}
+.ico-red{background:#fde8e8;color:#a82828}
+.ct{font-size:11.5px;font-weight:600;color:var(--tx2);margin-bottom:2px}
+.cv{font-size:20px;font-weight:800;color:var(--wd);line-height:1.1}
+.cs{font-size:11px;color:var(--tx3);margin-top:2px}
+.tag{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:700;margin-top:6px;padding:2px 8px;border-radius:20px}
+.tag-up{background:#e5f4d0;color:var(--gr)}
+.tag-ok{background:var(--sky3);color:var(--sky4)}
+.tag-warn{background:#fff4d0;color:#8a6000}
+.tag-bad{background:#fde8e8;color:#a82828}
+
+/* ─ PROGRESS ITEMS ─ */
+.prog-list{margin-bottom:1.25rem}
+.prog{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:1rem;margin-bottom:.6rem;cursor:pointer;transition:transform .22s var(--sp),box-shadow .2s,border-color .2s}
+.prog:hover{transform:scale(1.018);box-shadow:0 6px 18px rgba(142,211,243,.28);border-color:var(--sky)}
+.prog-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.prog-lbl{font-size:12.5px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:6px}
+.prog-pct{font-size:13px;font-weight:800;color:var(--wd);flex-shrink:0;margin-left:.5rem}
+.bar-bg{height:8px;background:var(--sky3);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .9s cubic-bezier(.22,1,.36,1)}
+.bf-green{background:var(--gr3)}.bf-sky{background:var(--sky2)}.bf-wood{background:var(--wd4)}.bf-warn{background:#e6a800}
+.prog-sub{font-size:11px;color:var(--tx3);margin-top:4px;line-height:1.5}
+
+/* ─ TABLE CARD ─ */
+.tc{background:#fff;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:1.25rem;cursor:pointer;transition:transform .22s var(--sp),box-shadow .2s,border-color .2s}
+.tc:hover{transform:scale(1.012);box-shadow:0 6px 20px rgba(142,211,243,.25);border-color:var(--sky)}
+.tc-hdr{background:var(--sky);padding:10px 14px;display:flex;align-items:center;gap:8px}
+.tc-hdr h3{font-size:13px;font-weight:700;color:var(--wd)}
+.tc-hdr i{color:var(--wd3);font-size:16px;flex-shrink:0}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th{background:var(--sky3);padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--tx2);white-space:nowrap}
+td{padding:8px 12px;font-size:12px;border-bottom:1px solid var(--bd);color:var(--tx)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fffdf2}
+
+/* ─ BADGES ─ */
+.b{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-ok{background:#e5f4d0;color:var(--gr)}
+.b-warn{background:#fff4d0;color:#7a5500}
+.b-bad{background:#fde8e8;color:#7a1f1f}
+.b-info{background:var(--sky3);color:var(--sky4)}
+
+/* ─ MAP ─ */
+.mapblk{background:linear-gradient(140deg,#e8f4d4,var(--sky3));border:1px solid var(--bd);border-radius:var(--r);height:200px;position:relative;overflow:hidden;cursor:pointer;transition:transform .22s var(--sp),box-shadow .2s;margin-bottom:1.25rem}
+.mapblk:hover{transform:scale(1.014);box-shadow:0 8px 24px rgba(142,211,243,.32)}
+@media(min-width:600px){.mapblk{height:250px}}
+.map-tip{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(255,248,231,.92);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;font-size:11.5px;font-weight:600;color:var(--wd3);display:flex;align-items:center;gap:4px;white-space:nowrap}
+
+/* ─ MODAL ─ */
+.ov{display:none;position:fixed;inset:0;background:rgba(42,26,6,.5);z-index:200;align-items:flex-end;justify-content:center;padding:0}
+.ov.on{display:flex}
+@media(min-width:600px){.ov{align-items:center;padding:1rem}}
+.modal{background:var(--cream);border-radius:20px 20px 0 0;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,.2);border:1px solid var(--sky);border-bottom:none;animation:mSlide .26s ease-out}
+@keyframes mSlide{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(min-width:600px){.modal{border-radius:18px;max-width:680px;border-bottom:1px solid var(--sky);animation:mPop .26s var(--sp)}}
+@keyframes mPop{from{transform:scale(.88) translateY(16px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.mhdr{background:var(--sky);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-radius:20px 20px 0 0;position:sticky;top:0;z-index:1}
+@media(min-width:600px){.mhdr{border-radius:18px 18px 0 0}}
+.mhdr h3{font-size:14px;font-weight:800;color:var(--wd);display:flex;align-items:center;gap:8px}
+.mclose{background:none;border:none;font-size:22px;cursor:pointer;color:var(--wd3);padding:2px 6px;line-height:1}
+.mbody{padding:1.25rem}
+.ms{margin-bottom:1.25rem}
+.ms-title{font-size:10.5px;font-weight:800;color:var(--sky4);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mf{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:8px 12px}
+.mf label{font-size:10px;color:var(--tx3);display:block;margin-bottom:2px}
+.mf span{font-size:13.5px;font-weight:700;color:var(--tx)}
+.mt{width:100%;border-collapse:collapse}
+.mt th{background:var(--sky3);padding:7px 10px;font-size:11px;font-weight:700;color:var(--tx2);text-align:left}
+.mt td{padding:7px 10px;font-size:12px;border-bottom:1px solid var(--bd)}
+.mt tr:last-child td{border-bottom:none}
+.alert{border-radius:0 9px 9px 0;padding:10px 14px;font-size:12px;line-height:1.65;margin-top:6px}
+.al-sky{background:var(--sky3);border-left:4px solid var(--sky2)}
+.al-ok{background:#edf7df;border-left:4px solid var(--gr3)}
+.al-warn{background:#fff9e0;border-left:4px solid #e6aa00}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--sky);border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <svg class="hdr-logo" viewBox="0 0 34 34" fill="none">
+      <circle cx="17" cy="17" r="16" fill="rgba(255,248,231,.3)" stroke="rgba(74,44,10,.18)" stroke-width="1"/>
+      <rect x="14" y="22" width="6" height="9" rx="2" fill="#6b3f12"/>
+      <ellipse cx="17" cy="15" rx="9" ry="9" fill="#5a9e30"/>
+      <ellipse cx="17" cy="11" rx="7" ry="7" fill="#3a7219"/>
+      <ellipse cx="17" cy="8" rx="5" ry="4.5" fill="#5a9e30"/>
+    </svg>
+    <div class="hdr-text">
+      <h1>SonekoManager – PEFC</h1>
+      <p>Dalbergia latifolia · Sertifikasi PEFC</p>
+    </div>
+    <div class="hdr-badge"><i class="ti ti-certificate"></i>PEFC/38-00-01</div>
+  </div>
+</header>
+
+<!-- NAV TAB BAR -->
+<div class="nav-bar">
+  <div class="nav-inner">
+    <button class="nb on" onclick="pg('dashboard',this)">Dashboard</button>
+    <button class="nb" onclick="pg('inventaris',this)">Inventaris</button>
+    <button class="nb" onclick="pg('pefc',this)">Kriteria PEFC</button>
+    <button class="nb" onclick="pg('laporan',this)">Laporan</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══ DASHBOARD ══ -->
+<div class="pg on" id="pg-dashboard">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-body">
+      <h2>Pengelolaan Hutan <em>Dalbergia latifolia</em></h2>
+      <p>Platform terintegrasi untuk memastikan pengelolaan hutan kayu sonokeling memenuhi standar <strong>PEFC</strong> — mencakup 6 kriteria dari pelacakan tegakan hingga rantai pasok.</p>
+      <div class="hero-kpi">
+        <div class="hk"><div class="n">1.240</div><div class="l">Ha Areal</div></div>
+        <div class="hk"><div class="n">87%</div><div class="l">Kepatuhan</div></div>
+        <div class="hk"><div class="n">4.280</div><div class="l">Pohon</div></div>
+        <div class="hk"><div class="n">2026</div><div class="l">Sertifikasi</div></div>
+      </div>
+    </div>
+    <!-- Pohon SVG kecil -->
+    <svg class="hero-tree" viewBox="0 0 90 145" fill="none">
+      <ellipse cx="45" cy="138" rx="30" ry="5" fill="#c49060" opacity=".25"/>
+      <rect x="39" y="105" width="12" height="28" rx="3" fill="#6b3f12"/>
+      <path d="M39 115 Q43 111 39 107" stroke="#4a2c0a" stroke-width="1" fill="none" opacity=".4"/>
+      <path d="M51 118 Q47 114 51 110" stroke="#4a2c0a" stroke-width="1" fill="none" opacity=".4"/>
+      <ellipse cx="45" cy="88" rx="32" ry="24" fill="#5a9e30"/>
+      <ellipse cx="29" cy="76" rx="18" ry="14" fill="#3a7219"/>
+      <ellipse cx="61" cy="74" rx="16" ry="13" fill="#3a7219"/>
+      <ellipse cx="45" cy="64" rx="25" ry="21" fill="#5a9e30"/>
+      <ellipse cx="33" cy="54" rx="14" ry="11" fill="#1e4d0a"/>
+      <ellipse cx="57" cy="52" rx="13" ry="11" fill="#1e4d0a"/>
+      <ellipse cx="45" cy="40" rx="19" ry="17" fill="#5a9e30"/>
+      <ellipse cx="45" cy="26" rx="13" ry="12" fill="#3a7219"/>
+      <ellipse cx="45" cy="16" rx="8" ry="7" fill="#5a9e30"/>
+      <circle cx="38" cy="22" r="2.2" fill="#9b4fc8" opacity=".85"/>
+      <circle cx="52" cy="19" r="1.8" fill="#c088e0" opacity=".75"/>
+      <circle cx="31" cy="48" r="1.6" fill="#9b4fc8" opacity=".65"/>
+      <circle cx="59" cy="45" r="1.8" fill="#c088e0" opacity=".7"/>
+      <text x="45" y="147" text-anchor="middle" font-size="6" fill="#6b3f12" font-style="italic" font-family="Georgia,serif">D. latifolia</text>
+    </svg>
+  </div>
+
+  <!-- KPI -->
+  <div class="eye"><i class="ti ti-layout-dashboard"></i>Ringkasan KPI</div>
+  <div class="grid">
+    <div class="card" onclick="om('m-tegakan')">
+      <div class="ico ico-leaf"><i class="ti ti-trees"></i></div>
+      <div class="ct">Total Tegakan</div><div class="cv">4.280</div>
+      <div class="cs">Pohon Sonokeling</div>
+      <div class="tag tag-up"><i class="ti ti-trending-up"></i>+3,2%</div>
+    </div>
+    <div class="card" onclick="om('m-volume')">
+      <div class="ico ico-wood"><i class="ti ti-box"></i></div>
+      <div class="ct">Volume Kayu</div><div class="cv">1.847 m³</div>
+      <div class="cs">Siap panen</div>
+      <div class="tag tag-ok"><i class="ti ti-minus"></i>Stabil</div>
+    </div>
+    <div class="card" onclick="om('m-areal')">
+      <div class="ico ico-sky"><i class="ti ti-map"></i></div>
+      <div class="ct">Luas Areal</div><div class="cv">1.240 Ha</div>
+      <div class="cs">Tersertifikasi PEFC</div>
+      <div class="tag tag-up"><i class="ti ti-trending-up"></i>+45 Ha</div>
+    </div>
+    <div class="card" onclick="om('m-karbon')">
+      <div class="ico ico-leaf"><i class="ti ti-leaf"></i></div>
+      <div class="ct">Stok Karbon</div><div class="cv">6.840 tC</div>
+      <div class="cs">Tersimpan</div>
+      <div class="tag tag-up"><i class="ti ti-trending-up"></i>+5,1%</div>
+    </div>
+    <div class="card" onclick="om('m-temuan')">
+      <div class="ico ico-warn"><i class="ti ti-alert-triangle"></i></div>
+      <div class="ct">Temuan Audit</div><div class="cv">3</div>
+      <div class="cs">Minor non-conformance</div>
+      <div class="tag tag-warn"><i class="ti ti-alert-circle"></i>Perlu tindak lanjut</div>
+    </div>
+    <div class="card" onclick="om('m-coc')">
+      <div class="ico ico-sky"><i class="ti ti-truck"></i></div>
+      <div class="ct">Rantai Pasok</div><div class="cv">12</div>
+      <div class="cs">Mitra CoC terverifikasi</div>
+      <div class="tag tag-up"><i class="ti ti-trending-up"></i>+2 baru</div>
+    </div>
+  </div>
+
+  <!-- PEFC PROGRESS -->
+  <div class="eye"><i class="ti ti-certificate"></i>Progres Sertifikasi PEFC</div>
+  <div class="prog-list">
+    <div class="prog" onclick="om('m-p1')">
+      <div class="prog-hdr">
+        <div class="prog-lbl"><i class="ti ti-subtask" style="color:var(--sky4)"></i>Kriteria 1: Komitmen Kebijakan</div>
+        <div class="prog-pct">100%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bf-green" style="width:100%"></div></div>
+      <div class="prog-sub">Kebijakan pengelolaan hutan berkelanjutan telah disahkan</div>
+    </div>
+    <div class="prog" onclick="om('m-p2')">
+      <div class="prog-hdr">
+        <div class="prog-lbl"><i class="ti ti-shield-check" style="color:var(--sky4)"></i>Kriteria 2: Kepatuhan Hukum</div>
+        <div class="prog-pct">95%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bf-green" style="width:95%"></div></div>
+      <div class="prog-sub">2 dokumen dalam proses pembaruan</div>
+    </div>
+    <div class="prog" onclick="om('m-p3')">
+      <div class="prog-hdr">
+        <div class="prog-lbl"><i class="ti ti-leaf" style="color:var(--sky4)"></i>Kriteria 3: Keanekaragaman Hayati</div>
+        <div class="prog-pct">78%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bf-sky" style="width:78%"></div></div>
+      <div class="prog-sub">78 dari 100 indikator terpenuhi</div>
+    </div>
+    <div class="prog" onclick="om('m-p4')">
+      <div class="prog-hdr">
+        <div class="prog-lbl"><i class="ti ti-users" style="color:var(--sky4)"></i>Kriteria 4: Dampak Sosial</div>
+        <div class="prog-pct">88%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bf-wood" style="width:88%"></div></div>
+      <div class="prog-sub">Konsultasi masyarakat lokal berjalan</div>
+    </div>
+    <div class="prog" onclick="om('m-p5')">
+      <div class="prog-hdr">
+        <div class="prog-lbl"><i class="ti ti-chart-line" style="color:var(--sky4)"></i>Kriteria 5: Pemantauan &amp; Evaluasi</div>
+        <div class="prog-pct">65%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bf-sky" style="width:65%"></div></div>
+      <div class="prog-sub">Sistem pemantauan dalam implementasi, target Q3 2026</div>
+    </div>
+    <div class="prog" onclick="om('m-p6')">
+      <div class="prog-hdr">
+        <div class="prog-lbl"><i class="ti ti-arrows-exchange" style="color:var(--sky4)"></i>Kriteria 6: Rantai Pasok (CoC)</div>
+        <div class="prog-pct">82%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bf-wood" style="width:82%"></div></div>
+      <div class="prog-sub">12 dari 15 mitra ber-CoC aktif</div>
+    </div>
+  </div>
+
+  <!-- PETA -->
+  <div class="eye"><i class="ti ti-map-pin"></i>Peta Sebaran Petak</div>
+  <div class="mapblk" onclick="om('m-peta')">
+    <svg width="100%" height="100%" viewBox="0 0 700 240" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0">
+      <defs><linearGradient id="mbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d6f0fb" stop-opacity=".7"/><stop offset="100%" stop-color="#e8f4d4" stop-opacity=".7"/></linearGradient></defs>
+      <rect width="700" height="240" fill="url(#mbg)" rx="13"/>
+      <path d="M50 180 Q150 160 250 170 Q350 180 450 165 Q550 150 650 160" stroke="rgba(74,124,38,.2)" stroke-width="2" fill="none"/>
+      <path d="M30 148 Q130 128 230 138 Q330 148 430 128 Q530 113 680 126" stroke="rgba(74,124,38,.15)" stroke-width="2" fill="none"/>
+      <path d="M0 200 Q80 190 150 195 Q200 198 240 192 Q300 185 380 188 Q440 190 500 182 Q570 172 700 175" stroke="rgba(142,211,243,.7)" stroke-width="4" fill="none"/>
+      <!-- Petak A -->
+      <ellipse cx="180" cy="135" rx="55" ry="35" fill="rgba(74,124,38,.22)" stroke="#4a7c26" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <circle cx="180" cy="135" r="7" fill="#4a7c26"/>
+      <text x="180" y="110" text-anchor="middle" font-size="13" fill="#2d5016" font-weight="bold" font-family="sans-serif">Petak A</text>
+      <text x="180" y="124" text-anchor="middle" font-size="10.5" fill="#4a7c26" font-family="sans-serif">380 Ha</text>
+      <!-- Petak B -->
+      <ellipse cx="340" cy="100" rx="65" ry="38" fill="rgba(142,211,243,.28)" stroke="#5bbde0" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <circle cx="340" cy="100" r="7" fill="#5bbde0"/>
+      <text x="340" y="74" text-anchor="middle" font-size="13" fill="#1a6a8f" font-weight="bold" font-family="sans-serif">Petak B</text>
+      <text x="340" y="88" text-anchor="middle" font-size="10.5" fill="#5bbde0" font-family="sans-serif">420 Ha</text>
+      <!-- Petak C -->
+      <ellipse cx="510" cy="145" rx="58" ry="36" fill="rgba(90,58,26,.14)" stroke="#7c5230" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <circle cx="510" cy="145" r="7" fill="#7c5230"/>
+      <text x="510" y="120" text-anchor="middle" font-size="13" fill="#5a3a1a" font-weight="bold" font-family="sans-serif">Petak C</text>
+      <text x="510" y="134" text-anchor="middle" font-size="10.5" fill="#7c5230" font-family="sans-serif">440 Ha</text>
+      <!-- Kompas -->
+      <g transform="translate(640,30)"><circle r="22" fill="rgba(255,248,231,.7)" stroke="rgba(74,44,10,.2)" stroke-width="1"/><text y="-7" text-anchor="middle" font-size="11" fill="#5a3a1a" font-weight="bold" font-family="sans-serif">U</text><line x1="0" y1="-14" x2="0" y2="14" stroke="#5a3a1a" stroke-width="1.5"/><line x1="-14" y1="0" x2="14" y2="0" stroke="#5a3a1a" stroke-width="1.5" opacity=".4"/><polygon points="0,-14 -4,-2 0,2 4,-2" fill="#5a3a1a"/></g>
+    </svg>
+    <div class="map-tip"><i class="ti ti-zoom-in" style="font-size:14px"></i>Klik untuk detail petak</div>
+  </div>
+
+  <!-- LOG AKTIVITAS -->
+  <div class="eye"><i class="ti ti-history"></i>Aktivitas Terkini</div>
+  <div class="tc" onclick="om('m-aktivitas')">
+    <div class="tc-hdr"><i class="ti ti-list-details"></i><h3>Log Kegiatan Pengelolaan 2026</h3></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Petak</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>10 Jun 2026</td><td>Inventarisasi tegakan Q2</td><td>Petak B</td><td><span class="b b-ok">Selesai</span></td></tr>
+        <tr><td>07 Jun 2026</td><td>Pemanenan terseleksi</td><td>Petak A</td><td><span class="b b-ok">Selesai</span></td></tr>
+        <tr><td>04 Jun 2026</td><td>Audit internal PEFC</td><td>Semua</td><td><span class="b b-warn">3 Temuan</span></td></tr>
+        <tr><td>02 Jun 2026</td><td>Survei keanekaragaman hayati</td><td>Petak C</td><td><span class="b b-ok">Selesai</span></td></tr>
+        <tr><td>28 Mei 2026</td><td>Pemeliharaan jalan sarad</td><td>A &amp; B</td><td><span class="b b-info">Berlangsung</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div><!-- /dashboard -->
+
+<!-- ══ INVENTARIS ══ -->
+<div class="pg" id="pg-inventaris">
+  <div class="eye"><i class="ti ti-trees"></i>Inventaris Tegakan Sonokeling</div>
+  <div class="grid">
+    <div class="card" onclick="om('m-inv-kelas')">
+      <div class="ico ico-leaf"><i class="ti ti-chart-bar"></i></div>
+      <div class="ct">Kelas Diameter</div><div class="cv">5 Kelas</div>
+      <div class="cs">10–60 cm DBH</div>
+    </div>
+    <div class="card" onclick="om('m-inv-tinggi')">
+      <div class="ico ico-wood"><i class="ti ti-ruler-2"></i></div>
+      <div class="ct">Tinggi Rata-rata</div><div class="cv">18,4 m</div>
+      <div class="cs">Tegakan dewasa</div>
+    </div>
+    <div class="card" onclick="om('m-riap')">
+      <div class="ico ico-sky"><i class="ti ti-trending-up"></i></div>
+      <div class="ct">Riap Tahunan</div><div class="cv">2,8 m³/Ha</div>
+      <div class="cs">MAI terukur</div>
+    </div>
+    <div class="card" onclick="om('m-kerapatan')">
+      <div class="ico ico-warn"><i class="ti ti-grid-dots"></i></div>
+      <div class="ct">Kerapatan</div><div class="cv">3,4 N/Ha</div>
+      <div class="cs">Pohon per hektar</div>
+    </div>
+  </div>
+  <div class="eye"><i class="ti ti-table"></i>Data Tegakan per Petak</div>
+  <div class="tc" onclick="om('m-teg-petak')">
+    <div class="tc-hdr"><i class="ti ti-trees"></i><h3>Rekap Inventarisasi 2026</h3></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Petak</th><th>Luas (Ha)</th><th>Pohon</th><th>Vol. (m³)</th><th>Riap</th><th>Kelas</th><th>Panen</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A-01</strong></td><td>380</td><td>1.295</td><td>680</td><td>2,9</td><td><span class="b b-ok">Produksi</span></td><td><span class="b b-ok">✓ Ya</span></td></tr>
+        <tr><td><strong>A-02</strong></td><td>420</td><td>1.428</td><td>742</td><td>2,7</td><td><span class="b b-ok">Produksi</span></td><td><span class="b b-warn">Parsial</span></td></tr>
+        <tr><td><strong>B-01</strong></td><td>250</td><td>850</td><td>280</td><td>2,2</td><td><span class="b b-info">Lindung</span></td><td><span class="b b-bad">Tidak</span></td></tr>
+        <tr><td><strong>C-01</strong></td><td>190</td><td>707</td><td>145</td><td>1,8</td><td><span class="b b-info">Rehab</span></td><td><span class="b b-bad">Tidak</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══ PEFC ══ -->
+<div class="pg" id="pg-pefc">
+  <div class="eye"><i class="ti ti-certificate"></i>Persyaratan Sertifikasi PEFC</div>
+  <div class="grid grid-2col">
+    <div class="card" onclick="om('m-dok-pefc')">
+      <div class="ico ico-sky"><i class="ti ti-file-certificate"></i></div>
+      <div class="ct">Dokumentasi Wajib</div><div class="cv">18/22</div>
+      <div class="cs">Dokumen siap</div>
+      <div class="tag tag-warn"><i class="ti ti-alert-circle"></i>4 pending</div>
+    </div>
+    <div class="card" onclick="om('m-audit-jadwal')">
+      <div class="ico ico-leaf"><i class="ti ti-calendar-check"></i></div>
+      <div class="ct">Audit Berikutnya</div><div class="cv">15 Agt</div>
+      <div class="cs">Surveillance 2026</div>
+      <div class="tag tag-ok"><i class="ti ti-clock"></i>65 hari lagi</div>
+    </div>
+    <div class="card" onclick="om('m-cert-coc')">
+      <div class="ico ico-wood"><i class="ti ti-link"></i></div>
+      <div class="ct">Sertifikat CoC</div><div class="cv" style="font-size:15px">PEFC/38-31</div>
+      <div class="cs">Berlaku s/d Des 2027</div>
+      <div class="tag tag-up"><i class="ti ti-check"></i>Aktif</div>
+    </div>
+  </div>
+  <div class="eye"><i class="ti ti-checklist"></i>Checklist PEFC ST 1003:2018</div>
+  <div class="tc" onclick="om('m-checklist')">
+    <div class="tc-hdr"><i class="ti ti-list-check"></i><h3>Matriks Kepatuhan</h3></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>#</th><th>Persyaratan</th><th>Status</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td>1.1</td><td>Kebijakan PH Berkelanjutan</td><td><span class="b b-ok">Terpenuhi</span></td><td>—</td></tr>
+        <tr><td>2.1</td><td>Status Hak Guna Usaha</td><td><span class="b b-ok">Terpenuhi</span></td><td>—</td></tr>
+        <tr><td>3.1</td><td>Perlindungan HCV</td><td><span class="b b-warn">Dalam Proses</span></td><td>Update peta Q3</td></tr>
+        <tr><td>3.2</td><td>Pemantauan Satwa Liar</td><td><span class="b b-ok">Terpenuhi</span></td><td>—</td></tr>
+        <tr><td>4.1</td><td>Konsultasi Masyarakat</td><td><span class="b b-ok">Terpenuhi</span></td><td>—</td></tr>
+        <tr><td>4.2</td><td>Hak Masyarakat Adat</td><td><span class="b b-warn">Dalam Proses</span></td><td>FPIC berjalan</td></tr>
+        <tr><td>5.1</td><td>Rencana Pengelolaan 10 Thn</td><td><span class="b b-ok">Terpenuhi</span></td><td>—</td></tr>
+        <tr><td>6.1</td><td>Sistem Pelacakan Kayu</td><td><span class="b b-ok">Terpenuhi</span></td><td>—</td></tr>
+        <tr><td>6.2</td><td>Prosedur Verifikasi Pasokan</td><td><span class="b b-bad">Belum</span></td><td>SOP revisi</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══ LAPORAN ══ -->
+<div class="pg" id="pg-laporan">
+  <div class="eye"><i class="ti ti-report"></i>Laporan &amp; Dokumen</div>
+  <div class="grid grid-2col">
+    <div class="card" onclick="om('m-lap-tahunan')">
+      <div class="ico ico-sky"><i class="ti ti-file-text"></i></div>
+      <div class="ct">Laporan Tahunan 2025</div><div class="cv">Tersedia</div>
+      <div class="cs">PDF · 4,2 MB · Disahkan</div>
+    </div>
+    <div class="card" onclick="om('m-lap-audit')">
+      <div class="ico ico-wood"><i class="ti ti-clipboard-check"></i></div>
+      <div class="ct">Laporan Audit</div><div class="cv">Jun 2026</div>
+      <div class="cs">3 temuan minor</div>
+    </div>
+    <div class="card" onclick="om('m-lap-karbon')">
+      <div class="ico ico-leaf"><i class="ti ti-plant"></i></div>
+      <div class="ct">Stok Karbon</div><div class="cv">6.840 tC</div>
+      <div class="cs">Estimasi Maret 2026</div>
+    </div>
+  </div>
+  <div class="eye"><i class="ti ti-timeline"></i>Jadwal Semester II 2026</div>
+  <div class="tc" onclick="om('m-jadwal')">
+    <div class="tc-hdr"><i class="ti ti-calendar-event"></i><h3>Rencana Kegiatan</h3></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Periode</th><th>Kegiatan</th><th>Anggaran</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Jul 2026</td><td>Inventarisasi Q3</td><td>Rp 24 jt</td><td><span class="b b-info">Direncanakan</span></td></tr>
+        <tr><td>Agt 2026</td><td>Surveillance audit PEFC</td><td>Rp 60 jt</td><td><span class="b b-info">Direncanakan</span></td></tr>
+        <tr><td>Sep 2026</td><td>Penanaman pengayaan</td><td>Rp 45 jt</td><td><span class="b b-info">Direncanakan</span></td></tr>
+        <tr><td>Okt 2026</td><td>Pemanenan Petak A</td><td>Rp 180 jt</td><td><span class="b b-warn">Perlu Persetujuan</span></td></tr>
+        <tr><td>Des 2026</td><td>Laporan akhir PEFC</td><td>Rp 15 jt</td><td><span class="b b-info">Direncanakan</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- ══ MODALS ══ -->
+<div class="ov" id="m-tegakan"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-trees"></i>Total Tegakan Sonokeling</h3><button class="mclose" onclick="cm('m-tegakan')">✕</button></div>
+  <div class="mbody">
+    <div class="ms"><div class="ms-title"><i class="ti ti-chart-bar"></i>Distribusi per Petak</div>
+      <div class="mgrid">
+        <div class="mf"><label>Petak A</label><span>1.295 pohon</span></div>
+        <div class="mf"><label>Petak B</label><span>1.428 pohon</span></div>
+        <div class="mf"><label>Petak C</label><span>1.557 pohon</span></div>
+        <div class="mf"><label>Total Areal</label><span>1.240 Ha</span></div>
+      </div>
+    </div>
+    <div class="ms"><div class="ms-title"><i class="ti ti-info-circle"></i>Distribusi Kelas Diameter</div>
+      <table class="mt"><tr><th>Kelas</th><th>DBH</th><th>Jumlah</th><th>%</th></tr>
+        <tr><td>Semai</td><td>&lt;10 cm</td><td>620</td><td>14,5%</td></tr>
+        <tr><td>Sapihan</td><td>10–20 cm</td><td>980</td><td>22,9%</td></tr>
+        <tr><td>Tiang</td><td>20–35 cm</td><td>1.340</td><td>31,3%</td></tr>
+        <tr><td>Pohon kecil</td><td>35–50 cm</td><td>890</td><td>20,8%</td></tr>
+        <tr><td>Pohon besar</td><td>&gt;50 cm</td><td>450</td><td>10,5%</td></tr>
+      </table>
+    </div>
+    <div class="alert al-ok">Struktur tegakan menunjukkan komposisi sehat dengan regenerasi alami memadai — sesuai kriteria PEFC untuk kelestarian tegakan.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-volume"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-box"></i>Volume Kayu Tersertifikasi</h3><button class="mclose" onclick="cm('m-volume')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Kayu bulat besar</label><span>1.240 m³</span></div>
+      <div class="mf"><label>Kayu bulat kecil</label><span>420 m³</span></div>
+      <div class="mf"><label>Kayu cabang</label><span>187 m³</span></div>
+      <div class="mf"><label>Total terverifikasi</label><span>1.847 m³</span></div>
+    </div>
+    <div class="alert al-sky" style="margin-top:10px"><strong>Dalbergia latifolia</strong> — BJ 0,75–0,95 g/cm³, kelas kuat I-II, kelas awet I-II. Terdaftar CITES Appendix II; memerlukan dokumen SVLK dan PEFC untuk ekspor.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-areal"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-map"></i>Detail Areal Kelola</h3><button class="mclose" onclick="cm('m-areal')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Areal produksi</label><span>820 Ha (66%)</span></div>
+      <div class="mf"><label>Areal lindung</label><span>250 Ha (20%)</span></div>
+      <div class="mf"><label>Areal rehabilitasi</label><span>120 Ha (10%)</span></div>
+      <div class="mf"><label>Infrastruktur</label><span>50 Ha (4%)</span></div>
+    </div>
+    <div class="alert al-ok" style="margin-top:10px">Proporsi areal lindung 20% memenuhi persyaratan minimum PEFC (15%).</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-karbon"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-leaf"></i>Estimasi Stok Karbon</h3><button class="mclose" onclick="cm('m-karbon')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Biomassa atas tanah</label><span>4.120 tC</span></div>
+      <div class="mf"><label>Biomassa bawah tanah</label><span>1.240 tC</span></div>
+      <div class="mf"><label>Serasah &amp; nekromassa</label><span>840 tC</span></div>
+      <div class="mf"><label>Karbon tanah</label><span>640 tC</span></div>
+    </div>
+    <div class="alert al-sky" style="margin-top:10px">Metode: allometric equation Williams et al. (2019) untuk Dalbergia spp. BEF = 1,32; RSR = 0,30.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-temuan"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-alert-triangle"></i>Temuan Audit Internal</h3><button class="mclose" onclick="cm('m-temuan')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>#</th><th>Temuan</th><th>Klausul</th><th>Batas</th></tr>
+      <tr><td>MNC-01</td><td>SOP verifikasi pemasok belum direvisi</td><td>6.2</td><td>31 Jul 2026</td></tr>
+      <tr><td>MNC-02</td><td>Peta HCV belum diperbarui</td><td>3.1</td><td>15 Agt 2026</td></tr>
+      <tr><td>MNC-03</td><td>Dokumen FPIC 2 desa belum ditandatangani</td><td>4.2</td><td>30 Jun 2026</td></tr>
+    </table>
+    <div class="alert al-warn" style="margin-top:10px">Semua temuan harus diselesaikan sebelum surveillance audit 15 Agustus 2026.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-coc"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-truck"></i>Rantai Pasok (CoC)</h3><button class="mclose" onclick="cm('m-coc')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Mitra</th><th>Jenis</th><th>No. CoC</th><th>Status</th></tr>
+      <tr><td>PT Mitra Kayu Jaya</td><td>Pengolahan</td><td>PEFC/38-31-02</td><td><span class="b b-ok">Aktif</span></td></tr>
+      <tr><td>CV Timber Nusantara</td><td>Perdagangan</td><td>PEFC/38-31-05</td><td><span class="b b-ok">Aktif</span></td></tr>
+      <tr><td>PT Indo Furniture</td><td>Manufaktur</td><td>PEFC/38-31-08</td><td><span class="b b-ok">Aktif</span></td></tr>
+      <tr><td>CV Kayu Lestari</td><td>Pengolahan</td><td>—</td><td><span class="b b-warn">Proses</span></td></tr>
+    </table>
+  </div>
+</div></div>
+
+<div class="ov" id="m-peta"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-map-2"></i>Detail Koordinat Petak</h3><button class="mclose" onclick="cm('m-peta')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Petak</th><th>Koordinat</th><th>Luas</th><th>Status</th></tr>
+      <tr><td>A-01</td><td>1°54'S · 113°22'T</td><td>380 Ha</td><td><span class="b b-ok">Aktif</span></td></tr>
+      <tr><td>A-02</td><td>1°58'S · 113°28'T</td><td>420 Ha</td><td><span class="b b-ok">Aktif</span></td></tr>
+      <tr><td>B-01</td><td>2°05'S · 113°18'T</td><td>250 Ha</td><td><span class="b b-info">Lindung</span></td></tr>
+      <tr><td>C-01</td><td>1°48'S · 113°35'T</td><td>190 Ha</td><td><span class="b b-warn">Rehab</span></td></tr>
+    </table>
+    <div class="alert al-sky" style="margin-top:10px">Seluruh petak di Kab. Katingan, Kalimantan Tengah. Terdaftar pada Kementerian LHK.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-aktivitas"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-history"></i>Log Aktivitas Lengkap</h3><button class="mclose" onclick="cm('m-aktivitas')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Tanggal</th><th>Kegiatan</th><th>Petak</th><th>Status</th></tr>
+      <tr><td>10 Jun</td><td>Inventarisasi Q2</td><td>Petak B</td><td><span class="b b-ok">Selesai</span></td></tr>
+      <tr><td>07 Jun</td><td>Pemanenan terseleksi</td><td>Petak A</td><td><span class="b b-ok">Selesai</span></td></tr>
+      <tr><td>04 Jun</td><td>Audit internal PEFC</td><td>Semua</td><td><span class="b b-warn">3 Temuan</span></td></tr>
+      <tr><td>02 Jun</td><td>Survei biodiversitas</td><td>Petak C</td><td><span class="b b-ok">Selesai</span></td></tr>
+      <tr><td>28 Mei</td><td>Pemeliharaan jalan sarad</td><td>A &amp; B</td><td><span class="b b-info">Berlangsung</span></td></tr>
+      <tr><td>15 Mei</td><td>Pelatihan K3</td><td>Base camp</td><td><span class="b b-ok">Selesai</span></td></tr>
+      <tr><td>03 Mei</td><td>Konsultasi masyarakat</td><td>—</td><td><span class="b b-ok">Selesai</span></td></tr>
+    </table>
+  </div>
+</div></div>
+
+<!-- Progress Modals -->
+<div class="ov" id="m-p1"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-subtask"></i>Kriteria 1: Komitmen Kebijakan (100%)</h3><button class="mclose" onclick="cm('m-p1')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Indikator</th><th>Dokumen</th><th>Status</th></tr>
+      <tr><td>Kebijakan PH berkelanjutan</td><td>SK Direktur No.001/2024</td><td><span class="b b-ok">✓</span></td></tr>
+      <tr><td>Komitmen kepatuhan hukum</td><td>Pernyataan tertulis</td><td><span class="b b-ok">✓</span></td></tr>
+      <tr><td>Komunikasi ke seluruh staf</td><td>Notulen sosialisasi</td><td><span class="b b-ok">✓</span></td></tr>
+      <tr><td>Tinjauan kebijakan tahunan</td><td>Risalah rapat</td><td><span class="b b-ok">✓</span></td></tr>
+    </table>
+    <div class="alert al-ok" style="margin-top:10px">Semua indikator terpenuhi. Tidak ada tindakan korektif.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-p2"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-shield-check"></i>Kriteria 2: Kepatuhan Hukum (95%)</h3><button class="mclose" onclick="cm('m-p2')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Dokumen</th><th>Berlaku s/d</th><th>Status</th></tr>
+      <tr><td>IUPHHK-HA</td><td>Des 2034</td><td><span class="b b-ok">Aktif</span></td></tr>
+      <tr><td>AMDAL / UKL-UPL</td><td>—</td><td><span class="b b-ok">Tersedia</span></td></tr>
+      <tr><td>Izin lingkungan</td><td>Des 2026</td><td><span class="b b-warn">Perpanjang</span></td></tr>
+      <tr><td>SVLK</td><td>Mar 2027</td><td><span class="b b-ok">Aktif</span></td></tr>
+      <tr><td>Izin CITES</td><td>Jun 2027</td><td><span class="b b-warn">Proses Pembaruan</span></td></tr>
+    </table>
+  </div>
+</div></div>
+
+<div class="ov" id="m-p3"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-leaf"></i>Kriteria 3: Keanekaragaman Hayati (78%)</h3><button class="mclose" onclick="cm('m-p3')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Sub-kriteria</th><th>Terpenuhi</th><th>Total</th></tr>
+      <tr><td>Perlindungan HCV</td><td>12</td><td>15</td></tr>
+      <tr><td>Satwa dilindungi</td><td>18</td><td>20</td></tr>
+      <tr><td>Vegetasi bawah</td><td>24</td><td>28</td></tr>
+      <tr><td>Riparian buffer</td><td>14</td><td>20</td></tr>
+      <tr><td>Pohon perlindungan</td><td>10</td><td>17</td></tr>
+    </table>
+    <div class="alert al-warn" style="margin-top:10px">Peta HCV perlu diperbarui untuk 3 zona. Target selesai Q3 2026.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-p4"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-users"></i>Kriteria 4: Dampak Sosial (88%)</h3><button class="mclose" onclick="cm('m-p4')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Desa binaan</label><span>4 desa</span></div>
+      <div class="mf"><label>Tenaga kerja lokal</label><span>45 orang</span></div>
+      <div class="mf"><label>CSR per tahun</label><span>Rp 180 jt</span></div>
+      <div class="mf"><label>Status FPIC</label><span>2/4 selesai</span></div>
+    </div>
+    <div class="alert al-warn" style="margin-top:10px">FPIC 2 desa masih dalam negosiasi.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-p5"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-chart-line"></i>Kriteria 5: Pemantauan &amp; Evaluasi (65%)</h3><button class="mclose" onclick="cm('m-p5')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Komponen</th><th>Progres</th><th>Target</th></tr>
+      <tr><td>Plot pemantauan (PSP)</td><td>18 dari 30</td><td>Sep 2026</td></tr>
+      <tr><td>Data digital tegakan</td><td>60% terinput</td><td>Agt 2026</td></tr>
+      <tr><td>Kamera trap satwa</td><td>8 dari 15 unit</td><td>Jul 2026</td></tr>
+      <tr><td>Pemantauan sumber air</td><td>Lengkap</td><td>—</td></tr>
+    </table>
+  </div>
+</div></div>
+
+<div class="ov" id="m-p6"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-arrows-exchange"></i>Kriteria 6: Rantai Pasok CoC (82%)</h3><button class="mclose" onclick="cm('m-p6')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Kategori</th><th>Mitra</th><th>CoC Aktif</th></tr>
+      <tr><td>Pengolahan primer</td><td>4</td><td>4</td></tr>
+      <tr><td>Perdagangan</td><td>5</td><td>4</td></tr>
+      <tr><td>Manufaktur</td><td>6</td><td>4</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>15</strong></td><td><strong>12</strong></td></tr>
+    </table>
+    <div class="alert al-warn" style="margin-top:10px">3 mitra belum ber-CoC aktif. Pembelian dari mitra ini tidak bisa dilabeli PEFC.</div>
+  </div>
+</div></div>
+
+<!-- Inventaris modals -->
+<div class="ov" id="m-inv-kelas"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-chart-bar"></i>Distribusi Kelas Diameter</h3><button class="mclose" onclick="cm('m-inv-kelas')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Kelas</th><th>DBH</th><th>Pohon</th><th>Vol. (m³)</th><th>%</th></tr>
+      <tr><td>I – Semai</td><td>&lt;10 cm</td><td>620</td><td>—</td><td>—</td></tr>
+      <tr><td>II – Sapihan</td><td>10–20</td><td>980</td><td>85</td><td>4,6%</td></tr>
+      <tr><td>III – Tiang</td><td>20–35</td><td>1.340</td><td>380</td><td>20,6%</td></tr>
+      <tr><td>IV – Pohon kecil</td><td>35–50</td><td>890</td><td>680</td><td>36,8%</td></tr>
+      <tr><td>V – Pohon besar</td><td>&gt;50</td><td>450</td><td>702</td><td>38,0%</td></tr>
+    </table>
+    <div class="alert al-ok" style="margin-top:10px">Kurva J terbalik — tanda populasi sehat dengan regenerasi alami yang baik.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-inv-tinggi"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-ruler-2"></i>Data Tinggi Tegakan</h3><button class="mclose" onclick="cm('m-inv-tinggi')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Tinggi rata-rata</label><span>18,4 m</span></div>
+      <div class="mf"><label>Tinggi maksimum</label><span>32,6 m</span></div>
+      <div class="mf"><label>Tinggi minimum</label><span>4,2 m</span></div>
+      <div class="mf"><label>Metode ukur</label><span>Haga Hypsometer</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-riap"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-trending-up"></i>Riap Tahunan (MAI)</h3><button class="mclose" onclick="cm('m-riap')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>MAI rata-rata</label><span>2,8 m³/Ha/thn</span></div>
+      <div class="mf"><label>Petak A MAI</label><span>2,9 m³/Ha/thn</span></div>
+      <div class="mf"><label>Petak B MAI</label><span>2,7 m³/Ha/thn</span></div>
+      <div class="mf"><label>Petak C MAI</label><span>2,2 m³/Ha/thn</span></div>
+    </div>
+    <div class="alert al-ok" style="margin-top:10px">MAI 2,8 m³/Ha/thn baik untuk D. latifolia (referensi: 1,8–3,5 m³/Ha/thn).</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-kerapatan"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-grid-dots"></i>Kerapatan Tegakan</h3><button class="mclose" onclick="cm('m-kerapatan')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Kerapatan rata-rata</label><span>3,4 N/Ha</span></div>
+      <div class="mf"><label>Basal area</label><span>24,8 m²/Ha</span></div>
+      <div class="mf"><label>Indeks nilai penting</label><span>128,4</span></div>
+      <div class="mf"><label>Dominansi relatif</label><span>42,6%</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-teg-petak"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-trees"></i>Detail Inventarisasi per Petak</h3><button class="mclose" onclick="cm('m-teg-petak')">✕</button></div>
+  <div class="mbody">
+    <div class="alert al-sky">Metode: Systematic sampling, plot 20×20 m, intensitas 1%. Total 310 plot terukur.</div>
+    <div class="alert al-warn" style="margin-top:8px">Petak C-01: rehabilitasi pascakebakaran 2021. Tidak boleh dipanen hingga diameter min. 30 cm (est. 8–10 tahun).</div>
+  </div>
+</div></div>
+
+<!-- Dokumen/Laporan modals -->
+<div class="ov" id="m-dok-pefc"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-file-certificate"></i>Status Dokumentasi PEFC</h3><button class="mclose" onclick="cm('m-dok-pefc')">✕</button></div>
+  <div class="mbody">
+    <table class="mt"><tr><th>Dokumen</th><th>Versi</th><th>Status</th></tr>
+      <tr><td>RPKH 10 tahun</td><td>2024–2034</td><td><span class="b b-ok">Tersedia</span></td></tr>
+      <tr><td>Peta areal 1:50.000</td><td>Rev. 2025</td><td><span class="b b-ok">Tersedia</span></td></tr>
+      <tr><td>Kebijakan lingkungan</td><td>Ver. 3.1</td><td><span class="b b-ok">Tersedia</span></td></tr>
+      <tr><td>Prosedur RIL</td><td>Ver. 2.0</td><td><span class="b b-ok">Tersedia</span></td></tr>
+      <tr><td>SOP rantai pasok (CoC)</td><td>—</td><td><span class="b b-warn">Revisi diperlukan</span></td></tr>
+      <tr><td>Laporan survei biodiversitas</td><td>2026</td><td><span class="b b-ok">Tersedia</span></td></tr>
+      <tr><td>Dokumen FPIC masyarakat adat</td><td>—</td><td><span class="b b-warn">Dalam proses</span></td></tr>
+      <tr><td>Peta kawasan HCV terbaru</td><td>—</td><td><span class="b b-warn">Dalam proses</span></td></tr>
+    </table>
+  </div>
+</div></div>
+
+<div class="ov" id="m-audit-jadwal"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-calendar-check"></i>Jadwal Audit PEFC</h3><button class="mclose" onclick="cm('m-audit-jadwal')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Tipe audit</label><span>Surveillance (Ke-2)</span></div>
+      <div class="mf"><label>Tanggal</label><span>15–17 Agt 2026</span></div>
+      <div class="mf"><label>Auditor</label><span>PT Sucofindo</span></div>
+      <div class="mf"><label>Standar</label><span>PEFC ST 1003:2018</span></div>
+    </div>
+    <div class="alert al-warn" style="margin-top:10px">Selesaikan MNC-01, MNC-02, MNC-03 sebelum audit berlangsung.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-cert-coc"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-link"></i>Sertifikat CoC PEFC</h3><button class="mclose" onclick="cm('m-cert-coc')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Nomor sertifikat</label><span>PEFC/38-31-01</span></div>
+      <div class="mf"><label>Pemegang</label><span>PT Sonokeling Lestari</span></div>
+      <div class="mf"><label>Berlaku mulai</label><span>1 Jan 2024</span></div>
+      <div class="mf"><label>Berlaku hingga</label><span>31 Des 2027</span></div>
+    </div>
+    <div class="alert al-ok" style="margin-top:10px">Sertifikat CoC aktif — bisa digunakan untuk klaim produk berlabel PEFC.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-checklist"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-list-check"></i>Matriks PEFC ST 1003:2018</h3><button class="mclose" onclick="cm('m-checklist')">✕</button></div>
+  <div class="mbody">
+    <div class="alert al-sky">6 terpenuhi penuh · 2 dalam proses · 1 belum terpenuhi. Kepatuhan keseluruhan: <strong>87%</strong>.</div>
+    <div class="alert al-warn" style="margin-top:8px">Klausul 6.2 (Prosedur Verifikasi Pasokan) perlu segera diselesaikan sebelum audit Agustus 2026.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-lap-tahunan"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-file-text"></i>Laporan Tahunan 2025</h3><button class="mclose" onclick="cm('m-lap-tahunan')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Luas terkelola</label><span>1.195 Ha</span></div>
+      <div class="mf"><label>Volume panen</label><span>142 m³</span></div>
+      <div class="mf"><label>Pohon ditanam</label><span>620 bibit</span></div>
+      <div class="mf"><label>Kepatuhan PEFC</label><span>84%</span></div>
+      <div class="mf"><label>Tenaga kerja lokal</label><span>45 orang</span></div>
+      <div class="mf"><label>Nilai ekspor</label><span>Rp 2,4 M</span></div>
+    </div>
+    <div class="alert al-ok" style="margin-top:10px">Disahkan Direktur Operasional, disampaikan ke Badan Sertifikasi PEFC 28 Feb 2026.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-lap-audit"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-clipboard-check"></i>Laporan Audit Internal – Jun 2026</h3><button class="mclose" onclick="cm('m-lap-audit')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Tanggal audit</label><span>3–4 Jun 2026</span></div>
+      <div class="mf"><label>Auditor lead</label><span>Ir. Bambang W.</span></div>
+      <div class="mf"><label>Temuan mayor</label><span>0</span></div>
+      <div class="mf"><label>Temuan minor</label><span>3</span></div>
+    </div>
+    <div class="alert al-warn" style="margin-top:10px">Lihat detail 3 temuan di widget "Temuan Audit" pada dashboard.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-lap-karbon"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-plant"></i>Laporan Stok Karbon</h3><button class="mclose" onclick="cm('m-lap-karbon')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Total stok karbon</label><span>6.840 tC</span></div>
+      <div class="mf"><label>CO₂ equivalen</label><span>25.080 tCO₂e</span></div>
+      <div class="mf"><label>Serapan tahunan</label><span>342 tC/thn</span></div>
+      <div class="mf"><label>Metode</label><span>IPCC Tier 2</span></div>
+    </div>
+    <div class="alert al-ok" style="margin-top:10px">Potensi karbon: ±USD 504.000 (asumsi USD 20/tCO₂e). Proyek REDD+ sedang dikaji.</div>
+  </div>
+</div></div>
+
+<div class="ov" id="m-jadwal"><div class="modal">
+  <div class="mhdr"><h3><i class="ti ti-calendar-event"></i>Rencana Smt II 2026</h3><button class="mclose" onclick="cm('m-jadwal')">✕</button></div>
+  <div class="mbody">
+    <div class="mgrid">
+      <div class="mf"><label>Total anggaran</label><span>Rp 324 juta</span></div>
+      <div class="mf"><label>Jumlah kegiatan</label><span>5 kegiatan</span></div>
+    </div>
+    <div class="alert al-warn" style="margin-top:10px">Pemanenan Petak A perlu persetujuan Komite Kelola sebelum 30 September 2026.</div>
+  </div>
+</div></div>
+
+<script>
+function pg(name,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  if(btn)btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function om(id){document.getElementById(id).classList.add('on');document.body.style.overflow='hidden'}
+function cm(id){document.getElementById(id).classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.ov').forEach(o=>{
+  o.addEventListener('click',function(e){if(e.target===o){o.classList.remove('on');document.body.style.overflow=''}})
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));document.body.style.overflow=''}
+});
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill').forEach(b=>{const w=b.style.width;b.style.width='0';setTimeout(()=>{b.style.width=w},60)});
+  },200);
+});
+</script>
+</body>
+</html>
